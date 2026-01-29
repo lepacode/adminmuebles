@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquidación de Comisiones - Muebles Tucumán</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/comisiones.css">
+</head>
+
+<body>
+
+    <header class="cabecera">
+        <h1 class="cabecera__titulo">Muebles Tucumán - Control de Comisiones</h1>
+        <nav class="cabecera__nav">
+            <a href="index.html" class="nav_link">Volver</a>
+        </nav>
+    </header>
+
+    <main class="vista vista_activa fade_in">
+        <section class="filtros_fechas">
+            <h2 class="subtitulo_seccion">Calcular Periodo</h2>
+            <div class="filtros_fechas__grid">
+                <div class="filtros__grupo">
+                    <label class="filtros__etiqueta">Desde</label>
+                    <input type="date" id="fecha_desde" class="filtros__selector">
+                </div>
+                <div class="filtros__grupo">
+                    <label class="filtros__etiqueta">Hasta</label>
+                    <input type="date" id="fecha_hasta" class="filtros__selector">
+                </div>
+                <button class="btn_calcular" onclick="app.calcularComisiones()">Calcular Liquidación</button>
+            </div>
+        </section>
+
+        <section id="resultado_comisiones" class="resultado_contenedor"></section>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/comisiones.js"></script>
+</body>
+
+</html>

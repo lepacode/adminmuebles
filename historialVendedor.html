@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Cobranzas</title>
+    <link rel="stylesheet" href="css/historialVendedor.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1 class="header__title">Gestión de Cobranzas</h1>
+        <input type="text" class="header__search" id="searchInput"
+            placeholder="Buscar por nombre, vendedor, mueble o dirección...">
+        <nav class="header__filters">
+            <button class="filter__btn filter__btn_active" data-filter="todos">Todos</button>
+            <button class="filter__btn" data-filter="hoy">Cobrar Hoy</button>
+            <button class="filter__btn" data-filter="manana">Mañana</button>
+            <button class="filter__btn" data-filter="pasado">Pasado Mañana</button>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section id="listSection">
+            <h2 class="section__title">Listado de Clientes</h2>
+            <div id="clientsContainer"></div>
+        </section>
+    </main>
+
+    <div class="modal" id="actionModal">
+        <div class="modal__content" id="modalContent"></div>
+    </div>
+
+
+    <script src="data.js"></script>
+    <script src="js/historialVendedor.js"></script>
+</body>
+
+</html>

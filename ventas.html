@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar Cliente - Muebles Tucumán</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/ventas.css">
+</head>
+
+<body>
+
+    <header class="cabecera">
+        <h1 class="cabecera__titulo">Muebles Tucumán - Gestión de Venta</h1>
+        <nav class="cabecera__nav">
+            <a href="clientes.html" class="nav_link">Clientes</a>
+        </nav>
+    </header>
+
+    <main id="vista_detalle" class="vista vista_activa fade_in">
+        <div class="detalle__header">
+            <button class="detalle__volver" onclick="app.volver()">← Volver</button>
+            <h2 id="detalle_nombre_titulo">Cargando...</h2>
+        </div>
+        <div id="detalle_contenedor"></div>
+    </main>
+
+    <!-- LIGHTBOX -->
+    <div id="modal_lightbox" class="modal" onclick="app.cerrarLightbox()">
+        <div class="lightbox__contenido fade_in" onclick="event.stopPropagation()">
+            <button class="lightbox__cerrar" onclick="app.cerrarLightbox()">&times;</button>
+            <img id="lightbox_img" src="" alt="Vista ampliada" class="lightbox__img">
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/ventas.js"></script>
+</body>
+
+</html>

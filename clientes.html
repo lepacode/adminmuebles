@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Clientes - Muebles Tucumán</title>
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/clientes.css">
+</head>
+
+<body>
+
+    <header class="cabecera">
+        <h1 class="cabecera__titulo">Muebles Tucumán - Historial de Clientes</h1>
+        <nav class="cabecera__nav">
+            <a href="index.html" class="nav_link">Volver</a>
+        </nav>
+    </header>
+
+    <main class="vista vista_activa fade_in">
+        <section class="busqueda">
+            <div class="busqueda__grupo">
+                <input type="text" id="busqueda_nombre" class="busqueda__input"
+                    placeholder="Buscar por Nombre o DNI...">
+            </div>
+            <div class="busqueda__grupo">
+                <select id="busqueda_localidad" class="busqueda__input">
+                    <option value="todas">Todas las Localidades</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="listado_clientes_historial" class="listado"></section>
+    </main>
+
+    <!-- MODAL AUTH PARA ELIMINAR -->
+    <div id="modal_auth" class="modal">
+        <div class="modal__caja fade_in">
+            <h3>Eliminar Cliente permanentemente</h3>
+            <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 1rem;">Esta acción no se puede deshacer.</p>
+            <input type="password" id="auth_pass" class="modal__input" placeholder="Contraseña">
+            <div class="modal__botones">
+                <button class="btn btn_cancelar" onclick="app.cerrarModalAuth()">Cancelar</button>
+                <button class="btn btn_confirmar" onclick="app.confirmarEliminación()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="modal_lightbox" class="modal" onclick="app.cerrarLightbox()">
+        <div class="lightbox__contenido fade_in" onclick="event.stopPropagation()">
+            <button class="lightbox__cerrar" onclick="app.cerrarLightbox()">&times;</button>
+            <img id="lightbox_img" src="" alt="Vista ampliada" class="lightbox__img">
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/clientes.js"></script>
+</body>
+
+</html>

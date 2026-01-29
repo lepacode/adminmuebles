@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen del Pedido</title>
+    <link rel="stylesheet" href="css/carrito.css">
+</head>
+
+<body>
+    <header class="header">
+        <button class="btn-back" onclick="window.location.href='vendedor.html'">← Volver</button>
+        <h1 class="header__title">Resumen del Pedido</h1>
+    </header>
+
+    <main class="main">
+        <div id="carritoContainer" class="carrito-container">
+            <!-- Los productos se cargarán aquí -->
+        </div>
+
+        <div id="totalSection" class="total-section" style="display: none;">
+            <div class="total-row">
+                <span>Total General:</span>
+                <span id="totalMonto" class="total-monto">$0</span>
+            </div>
+            <button class="btn-finalizar" onclick="abrirModalClientes()">Finalizar Pedido ✅</button>
+        </div>
+
+        <div id="carritoVacio" class="carrito-vacio">
+            <p>Tu carrito está vacío</p>
+            <button class="btn-comprar" onclick="window.location.href='vendedor.html'">Ver productos</button>
+        </div>
+    </main>
+
+    <!-- Modal para seleccionar/crear cliente -->
+    <div id="modalClientes" class="modal">
+        <div class="modal__content">
+            <button class="modal__close" onclick="closeModal()">✕</button>
+            <h2>Finalizar Pedido</h2>
+            <p style="color: #64748b; margin-bottom: 1.5rem">Selecciona un cliente o registra uno nuevo</p>
+
+            <div class="cliente-options">
+                <button class="btn-option" onclick="mostrarBusqueda()">Cliente Existente</button>
+                <button class="btn-option btn-primary" onclick="mostrarNuevo()">Nuevo Cliente</button>
+            </div>
+
+            <!-- Buscador de cliente -->
+            <div id="sectionBusqueda" class="cliente-section" style="display: none;">
+                <input type="text" id="inputBuscarCliente" class="input-text" placeholder="Buscar por nombre o DNI...">
+                <div id="listaClientes" class="lista-clientes"></div>
+            </div>
+
+            <!-- Formulario Nuevo Cliente -->
+            <div id="sectionNuevo" class="cliente-section" style="display: none;">
+                <div class="form-grid">
+                    <input type="text" id="nuevoNombre" class="input-form" placeholder="Nombre y Apellido">
+                    <input type="text" id="nuevoDni" class="input-form" placeholder="DNI">
+
+                    <div class="monotributo-group">
+                        <label>¿Es Monotributista?</label>
+                        <select id="esMonotributista" class="input-form" onchange="toggleRubro()">
+                            <option value="no">No</option>
+                            <option value="si">Si</option>
+                        </select>
+                    </div>
+
+                    <input type="text" id="nuevoRubro" class="input-form" placeholder="Rubro" style="display: none;">
+
+                    <input type="text" id="nuevoDireccion" class="input-form" placeholder="Dirección">
+                    <input type="text" id="nuevoLocalidad" class="input-form" placeholder="Localidad">
+                    <input type="text" id="nuevoBarrio" class="input-form" placeholder="Barrio">
+                </div>
+
+                <div class="media-actions">
+                    <button class="btn-media" onclick="abrirCamara()">📷 Foto Fachada</button>
+                    <button class="btn-media" onclick="registrarUbicacion()">📍 Ubicación</button>
+                </div>
+
+                <button class="btn-finalizar-final" onclick="completarPedidoNuevo()">Crear Cliente y Finalizar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="js/carrito.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/vendedor.css">
+    <title>Dashboard</title>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header__content">
+            <p class="header__greeting">Hola! haz iniciado sesion como <span class="header__user">Jose Rodriguez</span>
+            </p>
+
+            <div class="header__actions">
+                <button class="header__button header__button--primary"
+                    onclick="window.location.href='historialVendedor.html'">Clientes y Pagos</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="categorias">
+            <h4 class="categorias__title">Filtrar por categorias</h4>
+            <div class="categorias__contenedor">
+                <button class="carrito">Ver pedido</button>
+
+                <button class="categorias__item" id="todo">Todo</button>
+                <button class="categorias__item" id="placares">Placares</button>
+                <button class="categorias__item" id="mesas">Mesas</button>
+                <button class="categorias__item" id="camas">Camas</button>
+
+            </div>
+
+            <div class="buscador">
+                <input type="text" class="buscador__input" placeholder="Buscar producto...">
+            </div>
+        </section>
+
+        <section class="muebles">
+
+            <div class="muebles__contenedor">
+                <div class="muebles__item">
+                    <h5 class="muebles__name">Placard Estilo Minimalista</h5>
+                    <img class="muebles__img" src="assets/imagenes/productos/placard/pl5.webp" alt="">
+                    <p class="muebles__descripcion">Diseño contemporáneo con acabado en madera clara y estantes
+                        abiertos, ideal para espacios modernos</p>
+                    <h5 class="muebles__precio">contado: <span> $95.000</span> </h5>
+                    <div class="muebles__buttons">
+                        <button class="muebles__button">Simular cuotas</button>
+                        <button class="muebles__button">Agregar pedido</button>
+
+                    </div>
+
+                </div>
+                <div class="muebles__item">
+                    <h5 class="muebles__name">Placard Diseño Tradicional</h5>
+                    <img class="muebles__img" src="assets/imagenes/productos/placard/pl4.webp" alt="">
+                    <p class="muebles__descripcion">Estructura clásica en madera oscura con múltiples cajones cerrados y
+                        espacios discretos.</p>
+                    <h5 class="muebles__precio">contado: <span> $87.800</span> </h5>
+                    <div class="muebles__buttons">
+                        <button class="muebles__button">Simular cuotas</button>
+                        <button class="muebles__button">Agregar pedido</button>
+
+                    </div>
+
+                </div>
+                <div class="muebles__item">
+                    <h5 class="muebles__name">Mesa de Comedor Minimalista</h5>
+                    <img class="muebles__img" src="assets/imagenes/productos/mesas/me1.webp" alt="">
+                    <p class="muebles__descripcion">Mesa minimalista en madera clara, estructura abierta. Para espacios
+                        modernos.</p>
+                    <h5 class="muebles__precio">contado: <span> $27.800</span> </h5>
+                    <div class="muebles__buttons">
+                        <button class="muebles__button">Simular cuotas</button>
+                        <button class="muebles__button">Agregar pedido</button>
+
+                    </div>
+
+                </div>
+                <div class="muebles__item">
+                    <h5 class="muebles__name">Mesa Tradicional Elegante</h5>
+                    <img class="muebles__img" src="assets/imagenes/productos/mesas/me2.webp" alt="">
+                    <p class="muebles__descripcion">Mesa tradicional en madera oscura, cajones cerrados. Para comedor
+                        formal.</p>
+                    <h5 class="muebles__precio">contado: <span> $27.800</span> </h5>
+                    <div class="muebles__buttons">
+                        <button class="muebles__button">Simular cuotas</button>
+                        <button class="muebles__button">Agregar pedido</button>
+
+                    </div>
+
+                </div>
+                <div class="muebles__item">
+                    <h5 class="muebles__name">Somier Funcional con Cajones</h5>
+                    <img class="muebles__img" src="assets/imagenes/productos/hogar/ho1.webp" alt="">
+                    <p class="muebles__descripcion">Somier práctico con espacio de guardado, resistente y cómodo para el
+                        día a día.
+                    </p>
+                    <h5 class="muebles__precio">contado: <span> $248.600</span> </h5>
+                    <div class="muebles__buttons">
+                        <button class="muebles__button">Simular cuotas</button>
+                        <button class="muebles__button">Agregar pedido</button>
+
+                    </div>
+
+                </div>
+                <div class="muebles__item">
+                    <h5 class="muebles__name">Somier Premium Tapizado</h5>
+                    <img class="muebles__img" src="assets/imagenes/productos/hogar/ho2.webp" alt="">
+                    <p class="muebles__descripcion">Somier tapizado con estructura firme y terminaciones de alta
+                        calidad.</p>
+                    <h5 class="muebles__precio">contado: <span> $227.000</span> </h5>
+                    <div class="muebles__buttons">
+                        <button class="muebles__button">Simular cuotas</button>
+                        <button class="muebles__button">Agregar pedido</button>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+
+
+
+
+    </main>
+
+    <footer class="footer">
+        <p class="footer__text">&copy; 2026 Todos los derechos reservados</p>
+    </footer>
+
+    <!-- Modales para cuotas y éxito -->
+    <div id="modalCuotas" class="modal">
+        <div class="modal__content">
+            <button class="modal__close" onclick="closeModal()">✕</button>
+            <h2 id="modalTitle">Seleccionar Cuotas</h2>
+            <p id="modalContado"></p>
+            <div class="cuotas-input-group">
+                <label for="inputCuotas">Cantidad de cuotas:</label>
+                <input type="number" id="inputCuotas" class="input-form" min="1" placeholder="Ej: 6">
+            </div>
+            <div id="cuotaDetalle" class="cuota-detalle"></div>
+            <button id="btnConfirmarPedido" class="btn-confirmar" style="display:none">Confirmar y Agregar</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Producto agregado correctamente</div>
+
+
+    <script src="js/vendedor.js"></script>
+
+
+
+</body>
+
+</html>

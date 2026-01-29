@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Créditos - Muebles Tucumán</title>
+    <link rel="stylesheet" href="css/index.css">
+
+</head>
+
+<body>
+
+    <header class="cabecera">
+        <h1 class="cabecera__titulo">Muebles Tucumán - Panel Administrativo</h1>
+        <nav class="cabecera__nav">
+            <a href="clientes.html" class="nav_link">Clientes</a>
+            <a href="comisiones.html" class="nav_link">Comisiones</a>
+        </nav>
+    </header>
+
+    <main id="vista_listado" class="vista vista_activa fade_in">
+        <section class="proyeccion">
+            <h2 class="proyeccion__titulo">Cálculos Financieros</h2>
+            <div class="proyeccion__acciones">
+                <button class="proyeccion__boton" onclick="app.calcularProyeccion(7)">Próx. 7 Días</button>
+                <button class="proyeccion__boton" onclick="app.calcularProyeccion(15)">Próx. 15 Días</button>
+                <button class="proyeccion__boton" onclick="app.calcularProyeccion(30)">Próx. 30 Días</button>
+                <button class="proyeccion__boton proyeccion__boton_especial" onclick="app.calcularDeudas()">Total
+                    Deudas</button>
+            </div>
+            <div id="proyeccion_resultado" class="proyeccion__resultado fade_in">
+                <span id="proyeccion_texto"></span>
+                <strong id="proyeccion_monto" class="proyeccion__monto"></strong>
+            </div>
+        </section>
+
+        <section class="filtros">
+            <div class="filtros__grupo">
+                <label class="filtros__etiqueta">Buscar Cliente</label>
+                <input type="text" id="busqueda_cliente" class="filtros__selector" placeholder="Nombre o DNI...">
+            </div>
+            <div class="filtros__grupo">
+                <label class="filtros__etiqueta">Estado de Cuenta</label>
+                <select id="filtro_estado" class="filtros__selector">
+                    <option value="todos">Todos los Clientes</option>
+                    <option value="al_dia">Al día</option>
+                    <option value="atrasado">Atrasados (1-2 cuotas)</option>
+                    <option value="moroso">Morosos (3+ cuotas)</option>
+                    <option value="finalizado">Ventas Finalizadas</option>
+                    <option value="monotributista">Monotributistas</option>
+                </select>
+            </div>
+            <div class="filtros__grupo">
+                <label class="filtros__etiqueta">Vendedor</label>
+                <select id="filtro_vendedor" class="filtros__selector">
+                    <option value="todos">Todos los Vendedores</option>
+                    <option value="Juan Pérez">Juan Pérez</option>
+                    <option value="Luis Díaz">Luis Díaz</option>
+                    <option value="José Parra">José Parra</option>
+                    <option value="Francisco Herrera">Francisco Herrera</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="listado_clientes" class="listado"></section>
+    </main>
+
+    <div id="modal_auth" class="modal">
+        <div class="modal__caja fade_in">
+            <h3>Eliminar Registro</h3>
+            <input type="password" id="auth_pass" class="modal__input" placeholder="Contraseña">
+            <div class="modal__botones">
+                <button class="btn btn_cancelar" onclick="app.cerrarModalAuth()">Cancelar</button>
+                <button class="btn btn_confirmar" onclick="app.confirmarEliminacion()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="modal_lightbox" class="modal" onclick="app.cerrarLightbox()">
+        <div class="lightbox__contenido fade_in" onclick="event.stopPropagation()">
+            <button class="lightbox__cerrar" onclick="app.cerrarLightbox()">&times;</button>
+            <img id="lightbox_img" src="" alt="Vista ampliada" class="lightbox__img">
+        </div>
+    </div>
+
+
+    <script src="js/data.js"></script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>
